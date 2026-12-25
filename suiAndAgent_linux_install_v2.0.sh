@@ -301,7 +301,7 @@ configure_agent_and_sui() {
     # ==========================================
     if [ -n "$BROKER_KEY" ]; then
         # 通过环境变量传递
-        log "使用环境变量中的 brokerKey: ${BROKER_KEY:0:16}..."
+        log "使用环境变量中的 brokerKey"
     else
         if is_non_interactive; then
             err "非交互式模式下必须设置环境变量 BROKER_KEY"
@@ -843,7 +843,7 @@ show_complete() {
     echo ""
     echo "🔑 密钥信息:"
     echo "  - suiApi2Key: $(cat /tmp/sui_api_key 2>/dev/null || echo '未生成')"
-    echo "  - brokerKey:  $(cat /tmp/broker_key 2>/dev/null || echo '未生成')"
+    echo "  - brokerKey:  [已配置]"
     echo "  - PID:        $(jq -r '.pid' /opt/sui-agent/config/agent.json 2>/dev/null || echo '未生成')"
     echo ""
     echo "📂 配置文件:"
