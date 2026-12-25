@@ -29,7 +29,6 @@
         <!-- 统一第三方库版本 -->
         <ioGame.version>21.34</ioGame.version>
         <lombok.version>1.18.34</lombok.version>
-        <jackson.version>2.15.4</jackson.version>
         <jjwt.version>0.11.5</jjwt.version>
     </properties>
 
@@ -59,28 +58,6 @@
                 <artifactId>lombok</artifactId>
                 <version>${lombok.version}</version>
                 <optional>true</optional>
-            </dependency>
-
-            <!-- Jackson JSON 处理 -->
-            <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
-                <artifactId>jackson-databind</artifactId>
-                <version>${jackson.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
-                <artifactId>jackson-core</artifactId>
-                <version>${jackson.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.fasterxml.jackson.datatype</groupId>
-                <artifactId>jackson-datatype-jsr310</artifactId>
-                <version>${jackson.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.fasterxml.jackson.dataformat</groupId>
-                <artifactId>jackson-dataformat-yaml</artifactId>
-                <version>${jackson.version}</version>
             </dependency>
 
             <!-- SLF4J + Logback -->
