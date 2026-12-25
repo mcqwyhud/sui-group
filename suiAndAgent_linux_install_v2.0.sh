@@ -290,10 +290,10 @@ configure_agent_and_sui() {
     # ==========================================
     if [ -n "$SUI_API_KEY" ]; then
         SUI_API_KEY="$SUI_API_KEY"
-        log "使用指定的 suiApi2Key: ${SUI_API_KEY:0:16}..."
+        log "使用已配置的 suiApi2Key"
     else
         SUI_API_KEY=$(gen_random 32)
-        log "生成 suiApi2Key: ${SUI_API_KEY:0:16}..."
+        log "已生成 suiApi2Key"
     fi
     
     # ==========================================
@@ -361,7 +361,7 @@ configure_agent_and_sui() {
         echo "  brokerKey:              [已设置]"
         echo "  brokerHost:             $BROKER_HOST"
         echo "  brokerPort:             $BROKER_PORT"
-        echo "  suiApi2Key:             ${SUI_API_KEY:0:16}..."
+        echo "  suiApi2Key:             [已设置]"
         echo "  suiSubUrl:              $SUI_SUB_URL"
         echo "  suiApi2Url:             $SUI_API2_URL"
         echo "  suiApi2Path:            $SUI_API2_PATH"
@@ -842,7 +842,7 @@ show_complete() {
     echo "  - BBR 状态: $(sysctl -n net.ipv4.tcp_congestion_control 2>/dev/null)"
     echo ""
     echo "🔑 密钥信息:"
-    echo "  - suiApi2Key: $(cat /tmp/sui_api_key 2>/dev/null || echo '未生成')"
+    echo "  - suiApi2Key: [已配置]"
     echo "  - brokerKey:  [已配置]"
     echo "  - PID:        $(jq -r '.pid' /opt/sui-agent/config/agent.json 2>/dev/null || echo '未生成')"
     echo ""
