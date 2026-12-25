@@ -10,7 +10,6 @@
 #   export BROKER_PORT="10200"
 #   export AGENT_NAME="子节点逻辑服-1"
 #   export AUTO_CREATE_INBOUND="true"
-#   export AUTO_VPS_ID="美国1"
 #   export GITHUB_TOKEN="your_github_token"
 #   export BROKER_KEY="your_broker_key"
 #   ./suiAndAgent_linux_install_v2.0.sh
@@ -34,7 +33,7 @@ warn(){ echo -e "${YELLOW}[WARNING]${NC} $1"; }
 # 检测是否为非交互式模式（仅基于环境变量）
 # ------------------------------
 is_non_interactive() {
-    [ -n "$BROKER_HOST" ] || [ -n "$BROKER_PORT" ] || [ -n "$AGENT_NAME" ] || [ -n "$AUTO_CREATE_INBOUND" ]
+    [ -n "$BROKER_HOST" ] || [ -n "$BROKER_PORT" ] || [ -n "$AGENT_NAME" ] || [ -n "$NODE_POOL_PROVISIONING_ID" ]
 }
 
 # ------------------------------
@@ -318,7 +317,7 @@ configure_agent_and_sui() {
                     warn "brokerKey 不能为空，请重新输入"
                 fi
             done
-            log "已设置 brokerKey: ${BROKER_KEY:0:16}..."
+            log "已设置 brokerKey"
         fi
     fi
     
@@ -340,7 +339,18 @@ configure_agent_and_sui() {
     AGENT_TAG=$(get_config "AGENT_TAG" "agentTag (节点标签)" "子节点逻辑服")
     REPORT_VPS_TIME=$(get_config "REPORT_VPS_TIME" "reportVpsTime (上报间隔，毫秒)" "600000")
     AUTO_CREATE_INBOUND=$(get_config "AUTO_CREATE_INBOUND" "auto_create_inbound (自动创建入站 true/false)" "false")
-    AUTO_VPS_ID=$(get_config "AUTO_VPS_ID" "auto_vpsId (VPS ID)" "美国1")
+    NODE_POOL_PROVISIONING_ID=$(get_config "NODE_POOL_PROVISIONING_ID" "节点池初始化任务ID" "")
+    NODE_ID=$(get_config "NODE_ID" "节点唯一ID" "")
+    NODE_POOL_EXIT_REGION=$(get_config "NODE_POOL_EXIT_REGION" "节点实际出口地区" "")
+    NODE_POOL_NODE_TYPE=$(get_config "NODE_POOL_NODE_TYPE" "节点线路类型" "")
+    NODE_POOL_SUBSCRIPTION_TYPE=$(get_config "NODE_POOL_SUBSCRIPTION_TYPE" "节点订阅类型" "")
+    NODE_ALLOW_AUTO_ASSIGN=$(get_config "NODE_ALLOW_AUTO_ASSIGN" "允许自动分配 true/false" "false")
+    NODE_ALLOW_AUTO_SCALE_OUT=$(get_config "NODE_ALLOW_AUTO_SCALE_OUT" "允许参与自动扩容 true/false" "false")
+    NODE_ALLOW_AUTO_SCALE_IN=$(get_config "NODE_ALLOW_AUTO_SCALE_IN" "允许参与自动缩容 true/false" "false")
+    NODE_ALLOW_AUTO_DESTROY=$(get_config "NODE_ALLOW_AUTO_DESTROY" "允许自动销毁 true/false" "false")
+    NODE_ALLOW_AUTO_MIGRATE=$(get_config "NODE_ALLOW_AUTO_MIGRATE" "允许自动迁移用户 true/false" "false")
+    if [ -n "$NODE_POOL_PROVISIONING_ID" ] && { [ -z "$NODE_ID" ] || [ -z "$NODE_POOL_EXIT_REGION" ] || [ -z "$NODE_POOL_NODE_TYPE" ] || [ -z "$NODE_POOL_SUBSCRIPTION_TYPE" ]; }; then err "节点池初始化身份不完整，拒绝继续"; fi
+    if [ -n "$NODE_POOL_PROVISIONING_ID" ]; then AUTO_CREATE_INBOUND="true"; else AUTO_CREATE_INBOUND="false"; fi
     
     # 如果是交互式模式，显示确认信息
     if [ "$is_non_interactive" = "false" ]; then
@@ -348,7 +358,7 @@ configure_agent_and_sui() {
         log "配置信息确认:"
         echo "=========================================="
         echo "  PID:                    $PID"
-        echo "  brokerKey:              ${BROKER_KEY:0:16}..."
+        echo "  brokerKey:              [已设置]"
         echo "  brokerHost:             $BROKER_HOST"
         echo "  brokerPort:             $BROKER_PORT"
         echo "  suiApi2Key:             ${SUI_API_KEY:0:16}..."
@@ -358,7 +368,9 @@ configure_agent_and_sui() {
         echo "  agentName:              $AGENT_NAME"
         echo "  agentTag:               $AGENT_TAG"
         echo "  reportVpsTime:          $REPORT_VPS_TIME"
-        echo "  auto_vpsId:             $AUTO_VPS_ID"
+        echo "  nodePoolExitRegion:     $NODE_POOL_EXIT_REGION"
+        echo "  nodePoolNodeType:       $NODE_POOL_NODE_TYPE"
+        echo "  nodePoolSubscription:   $NODE_POOL_SUBSCRIPTION_TYPE"
         echo "=========================================="
         
         local confirm=$(ask "确认以上配置？(y/n)" "y")
@@ -372,7 +384,9 @@ configure_agent_and_sui() {
         echo "  BROKER_PORT:            $BROKER_PORT"
         echo "  AGENT_NAME:             $AGENT_NAME"
         echo "  AUTO_CREATE_INBOUND:    $AUTO_CREATE_INBOUND"
-        echo "  AUTO_VPS_ID:            $AUTO_VPS_ID"
+        echo "  NODE_POOL_EXIT_REGION:  $NODE_POOL_EXIT_REGION"
+        echo "  NODE_POOL_NODE_TYPE:    $NODE_POOL_NODE_TYPE"
+        echo "  NODE_POOL_SUBSCRIPTION_TYPE: $NODE_POOL_SUBSCRIPTION_TYPE"
     fi
 
     # ==========================================
@@ -395,7 +409,16 @@ configure_agent_and_sui() {
   "suiApi2Path": "$SUI_API2_PATH",
   "suiCheckInterval": 10000,
   "auto_create_inbound": true,
-  "auto_vpsId": "$AUTO_VPS_ID"
+  "nodePoolProvisioningId": "$NODE_POOL_PROVISIONING_ID",
+  "nodeId": "$NODE_ID",
+  "nodePoolExitRegion": "$NODE_POOL_EXIT_REGION",
+  "nodePoolNodeType": "$NODE_POOL_NODE_TYPE",
+  "nodePoolSubscriptionType": "$NODE_POOL_SUBSCRIPTION_TYPE",
+  "allowAutoAssign": $NODE_ALLOW_AUTO_ASSIGN,
+  "allowAutoScaleOut": $NODE_ALLOW_AUTO_SCALE_OUT,
+  "allowAutoScaleIn": $NODE_ALLOW_AUTO_SCALE_IN,
+  "allowAutoDestroy": $NODE_ALLOW_AUTO_DESTROY,
+  "allowAutoMigrate": $NODE_ALLOW_AUTO_MIGRATE
 }
 EOF
 
