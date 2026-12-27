@@ -387,7 +387,7 @@ download_jar() {
     fi
     print_info "最新版本: $LATEST_VERSION"
 
-    local JAR_NAME=$(echo "$API_RESPONSE" | jq -r '.assets[] | select(.name | endswith(".jar")) | .name' | head -1)
+    JAR_NAME=$(echo "$API_RESPONSE" | jq -r '.assets[] | select(.name | endswith(".jar")) | .name' | head -1)
     local ASSET_ID=$(echo "$API_RESPONSE" | jq -r '.assets[] | select(.name | endswith(".jar")) | .id' | head -1)
     local EXPECTED_SHA256=$(echo "$API_RESPONSE" | jq -r '.assets[] | select(.name | endswith(".jar")) | .digest // ""' | head -1 | sed 's/^sha256://')
 
@@ -451,6 +451,8 @@ download_jar() {
 
     print_info "文件下载完成 (大小: $(numfmt --to=iec $FILE_SIZE 2>/dev/null || echo "$FILE_SIZE bytes"))"
     chown suiagent:suiagent "/opt/sui-agent/$JAR_NAME"
+    ln -sfn "$JAR_NAME" /opt/sui-agent/current.jar
+    chown -h suiagent:suiagent /opt/sui-agent/current.jar 2>/dev/null || true
 }
 
 # =========================
@@ -470,9 +472,9 @@ get_jvm_opts() {
 # =========================
 create_service() {
     print_info "创建 systemd 服务..."
-    local JAR_FILE=$(ls /opt/sui-agent/*.jar 2>/dev/null | head -1)
+    local JAR_FILE="/opt/sui-agent/current.jar"
     
-    if [ -z "$JAR_FILE" ]; then
+    if [ ! -f "$JAR_FILE" ]; then
         print_error "未找到 JAR 文件"
         exit 1
     fi
@@ -560,8 +562,8 @@ set_jvm() {
     chown suiagent:suiagent "$JVM_CONF"
     print_info "JVM 参数已更新: $new_opts"
     
-    local JAR_FILE=$(ls /opt/sui-agent/*.jar 2>/dev/null | head -1)
-    if [ -z "$JAR_FILE" ]; then
+    local JAR_FILE="/opt/sui-agent/current.jar"
+    if [ ! -f "$JAR_FILE" ]; then
         print_error "未找到 JAR 文件"
         exit 1
     fi
