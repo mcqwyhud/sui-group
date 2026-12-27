@@ -17,7 +17,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/mcqwyhud/sui-group/main/agent_
 
 - 日常代码提交不会触发构建或发布。
 - 只有将 `pom.xml` 中的版本号修改为新的正式版本（格式：`MAJOR.MINOR.PATCH`，例如 `1.0.1`）并推送到 `sui-agent` 的 `master` 分支，才会触发构建。
-- 构建成功后自动创建对应的 `v版本号` Tag 和 GitHub Release，并上传可运行 JAR。
+- 构建成功后自动创建对应的 `v版本号` Tag 和 GitHub Release，并上传可运行 JAR；可在 [sui-agent Releases](https://github.com/mcqwyhud/sui-agent/releases) 查看已发布版本，具体规则见 [自动发布工作流](https://github.com/mcqwyhud/sui-agent/blob/master/.github/workflows/maven-build.yml)。
 - 已存在的 Tag 不会被覆盖；构建失败不会创建 Tag 或 Release。
 - **sui-agent 只自动构建和发布，不会自动部署或重启服务器。** 服务器安装/更新仍由上面的一键安装脚本执行；脚本从私有仓库的 Latest Release 下载版本，需要提供具有该仓库读取权限的 GitHub Token。
 
