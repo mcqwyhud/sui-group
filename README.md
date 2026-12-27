@@ -23,6 +23,41 @@ bash <(curl -Ls https://raw.githubusercontent.com/mcqwyhud/sui-group/main/extern
 bash <(curl -Ls https://raw.githubusercontent.com/mcqwyhud/sui-group/main/master_linux_install.sh)
 ```
 
+### sui-mcp 安装
+
+**Linux（在运行 AI 客户端的主机上安装；若使用远程 HTTP 模式，则安装在 MCP 服务所在主机）：**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mcqwyhud/sui-mcp/main/scripts/deploy.sh | bash -s -- install
+```
+
+**Windows PowerShell：**
+
+```powershell
+irm https://raw.githubusercontent.com/mcqwyhud/sui-mcp/main/scripts/deploy.ps1 | iex
+```
+
+安装后需要配置 Master 管理员连接及 AI 客户端 MCP 配置。完整安装、更新、配置和接入说明：
+[ Sui MCP 使用说明 ](https://github.com/mcqwyhud/sui-mcp#一键安装与更新-github-release) · [AI 客户端接入教程](https://github.com/mcqwyhud/sui-mcp/blob/main/docs/CLIENT_SETUP.md)。
+
+### UST 安装
+
+**Linux：**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mcqwyhud/unified-service-tool/main/install.sh | sh
+```
+
+**Windows PowerShell：**
+
+```powershell
+irm https://raw.githubusercontent.com/mcqwyhud/unified-service-tool/main/install.ps1 | iex
+```
+
+默认安装到执行命令时当前目录下的 `ust/` 目录。若 MCP 需要调用 UST，UST 必须安装在 MCP 进程能够访问到的同一台主机上；MCP 可通过配置指定 UST 可执行文件路径。首次使用还需初始化运行配置并配置供应商凭证。
+
+完整命令、配置和供应商说明：[UST 使用说明](https://github.com/mcqwyhud/unified-service-tool#安装) · [UST 配置与 CLI 文档](https://github.com/mcqwyhud/unified-service-tool#cli)。
+
 ### 下载到指定目录 
 ```bash
 sudo wget -O /opt/sui-external/config/static/portal/android_arm64.apk https://github.com/mcqwyhud/sui-group/releases/download/v1.0.0/android_arm64.apk
