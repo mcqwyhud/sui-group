@@ -160,7 +160,7 @@ sudo systemctl restart nginx && echo -e "\n\033[32m【限速配置成功】已�
 | 项目 | 正式版本触发方式 | 自动构建/发布 | 自动部署 |
 | --- | --- | --- | --- |
 | [sui-master](https://github.com/mcqwyhud/sui-master) | master 分支修改 pom.xml 版本号 | 是，创建版本 Tag 和 GitHub Release | 配置 SSH 部署信息后自动部署并重启 |
-| [sui-external](https://github.com/mcqwyhud/sui-external) | master 分支修改 pom.xml 版本号 | 是，创建版本 Tag 和 GitHub Release | 配置 SSH 部署信息后自动部署并重启 |
+| [sui-external](https://github.com/mcqwyhud/sui-external) | master 分支修改 pom.xml 版本号（当前工作流文件仍在 feature/mobile-portal-checkout） | 工作流合并到 master 后生效 | 配置 SSH 部署信息后自动部署并重启 |
 | [sui-agent](https://github.com/mcqwyhud/sui-agent) | master 分支修改 pom.xml 版本号 | 是，创建版本 Tag 和 GitHub Release | 否，需通过安装/更新脚本手动部署 |
 | [sui-mcp](https://github.com/mcqwyhud/sui-mcp) | main 分支更新 VERSION 文件 | 是，发布多平台安装包 | 否，安装脚本在目标主机执行安装/更新 |
 | [unified-service-tool](https://github.com/mcqwyhud/unified-service-tool) | main 分支更新 VERSION 文件 | 是，发布多平台安装包 | 否，安装脚本在目标主机执行安装/更新 |
@@ -168,6 +168,6 @@ sudo systemctl restart nginx && echo -e "\n\033[32m【限速配置成功】已�
 所有项目均以正式版本号 MAJOR.MINOR.PATCH 发布。普通代码提交不会因为工作流文件存在而自动触发正式版本构建；只有上述指定版本文件发生符合规则的变更才发布。详细规则以各仓库工作流和 README 为准。
 
 - [sui-master Releases](https://github.com/mcqwyhud/sui-master/releases) · [发布工作流](https://github.com/mcqwyhud/sui-master/blob/master/.github/workflows/maven-build.yml)
-- [sui-external Releases](https://github.com/mcqwyhud/sui-external/releases) · [发布工作流](https://github.com/mcqwyhud/sui-external/blob/master/.github/workflows/maven-build.yml)
+- [sui-external Releases](https://github.com/mcqwyhud/sui-external/releases) · [当前分支发布工作流](https://github.com/mcqwyhud/sui-external/blob/feature/mobile-portal-checkout/.github/workflows/maven-build.yml)
 - [sui-agent README](https://github.com/mcqwyhud/sui-agent#readme) · [发布工作流](https://github.com/mcqwyhud/sui-agent/blob/master/.github/workflows/maven-build.yml)
 - [sui-mcp Releases](https://github.com/mcqwyhud/sui-mcp/releases) · [UST Releases](https://github.com/mcqwyhud/unified-service-tool/releases)
