@@ -339,9 +339,9 @@ download_and_verify_jar() {
 create_service() {
     print_info "创建 systemd 服务..."
 
-    JAR_FILE=$(ls /opt/sui-master/*.jar | head -1)
-    if [ -z "$JAR_FILE" ]; then
-        print_error "未找到 JAR 文件"
+    JAR_FILE="/opt/sui-master/$JAR_NAME"
+    if [ -z "$JAR_NAME" ] || [ ! -s "$JAR_FILE" ]; then
+        print_error "未找到本次下载的 JAR 文件: $JAR_FILE"
         exit 1
     fi
     print_info "使用 JAR 文件: $JAR_FILE"
