@@ -15,12 +15,12 @@ bash <(curl -Ls https://raw.githubusercontent.com/mcqwyhud/sui-group/main/agent_
 
 ### sui-external 安装
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/mcqwyhud/sui-group/main/external_linux_install_v1.0.sh)
+bash <(curl -Ls https://raw.githubusercontent.com/mcqwyhud/sui-group/main/external_linux_install.sh)
 ```
 
 ### sui-master 安装
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/mcqwyhud/sui-group/main/master_linux_install_v1.0.sh)
+bash <(curl -Ls https://raw.githubusercontent.com/mcqwyhud/sui-group/main/master_linux_install.sh)
 ```
 
 ### 下载到指定目录 
